@@ -79,4 +79,4 @@ def run():
     elif route == "play":
         router.play(url_params)
     else:
-        xbmc.log("wrong route: '{}'".format(route), xbmc.LOGNOTICE)
+        xbmc.log("wrong route: '{}'".format(route), xbmc.LOGWARNING)

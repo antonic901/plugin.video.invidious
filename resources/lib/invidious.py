@@ -1,6 +1,8 @@
-import xbmc
+import json
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
-import requests
+import xbmc
 
 
 class InvidiousAPI:
@@ -13,10 +15,12 @@ class InvidiousAPI:
             headers = {"accept": "application/json", "user-agent": "xbox-youtube"}
 
         try:
-            response = requests.get(url, headers=headers, params=params)
-            if response.status_code != 200:
-                return None
-            return response.json()
+            if params:
+                url += "?" + urlencode(params)
+            with urlopen(Request(url, headers=headers)) as response:
+                if response.status != 200:
+                    return None
+                return json.load(response)
         except Exception as e:
             xbmc.log(
                 "Invidious API returned error: {}".format(str(e)), level=xbmc.LOGERROR

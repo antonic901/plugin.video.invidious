@@ -74,7 +74,7 @@ def add_items(items):
         elif item_type == "playlist":
             add_playlist(item)
         else:
-            xbmc.log("unsupported type: '{}'".format(item_type), xbmc.LOGNOTICE)
+            xbmc.log("unsupported type: '{}'".format(item_type), xbmc.LOGWARNING)
 
 
 def find_stream(streams, resolution):
