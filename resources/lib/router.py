@@ -26,7 +26,9 @@ def add_channel(channel):
 def add_video(video):
     video_id = video.get("videoId")
     video_title = video["title"]
-    video_thumb = invidious.format_thumbnail(video["videoThumbnails"][3]["url"])
+    thumbs = video["videoThumbnails"]
+    thumb = next((t for t in thumbs if t.get("quality") == "medium"), thumbs[3])
+    video_thumb = invidious.format_thumbnail(thumb["url"])
 
     # parse video information
     video_infotag = {}
