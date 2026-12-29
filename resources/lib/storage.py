@@ -1,6 +1,7 @@
 import os
 import json
 import xbmc
+import xbmcvfs
 
 from .gui import addon
 
@@ -9,7 +10,7 @@ def get_storage_path(storage_name):
     storage_path = "special://profile/addon_data/{}/{}.json".format(
         addon.getAddonInfo("id"), storage_name
     )
-    return xbmc.translatePath(storage_path)
+    return xbmcvfs.translatePath(storage_path)
 
 
 def load_storage(storage_name):
@@ -22,7 +23,7 @@ def load_storage(storage_name):
             storage = json.load(f)
         return storage
     except Exception:
-        xbmc.log("could not load storage: '{}'".format(storage_path), xbmc.LOGNOTICE)
+        xbmc.log("could not load storage: '{}'".format(storage_path), xbmc.LOGWARNING)
     return None
 
 
@@ -39,4 +40,4 @@ def sync_storage(storage_name, storage_data):
         with open(storage_path, "w") as f:
             json.dump(storage_data, f)
     except Exception:
-        xbmc.log("could not sync storage: '{}'".format(storage_path), xbmc.LOGNOTICE)
+        xbmc.log("could not sync storage: '{}'".format(storage_path), xbmc.LOGWARNING)

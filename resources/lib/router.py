@@ -1,11 +1,9 @@
-# -*- coding: utf-8 -*-
 import xbmc
-import gui
-
 from datetime import datetime
 
-from .invidious import InvidiousAPI
-from .storage import load_storage, sync_storage
+from resources.lib import gui
+from resources.lib.storage import load_storage, sync_storage
+from resources.lib.invidious import InvidiousAPI
 
 invidious = InvidiousAPI(gui.addon)
 
@@ -28,7 +26,9 @@ def add_channel(channel):
 def add_video(video):
     video_id = video.get("videoId")
     video_title = video["title"]
-    video_thumb = invidious.format_thumbnail(video["videoThumbnails"][3]["url"])
+    thumbs = video["videoThumbnails"]
+    thumb = next((t for t in thumbs if t.get("quality") == "medium"), thumbs[3])
+    video_thumb = invidious.format_thumbnail(thumb["url"])
 
     # parse video information
     video_infotag = {}
@@ -74,7 +74,7 @@ def add_items(items):
         elif item_type == "playlist":
             add_playlist(item)
         else:
-            xbmc.log("unsupported type: '{}'".format(item_type), xbmc.LOGNOTICE)
+            xbmc.log("unsupported type: '{}'".format(item_type), xbmc.LOGWARNING)
 
 
 def find_stream(streams, resolution):
